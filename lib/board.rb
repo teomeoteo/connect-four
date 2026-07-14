@@ -4,3 +4,11 @@
 # game. It is responsible for managing columns
 
 require_relative 'column'
+
+class Board
+  attr_reader :columns
+
+  def initialize(column = Column.new)
+    @columns = Array.new(7) { column }
+  end
+end

@@ -6,7 +6,7 @@ RSpec.describe Column do
   subject(:column) { described_class.new }
 
   describe '#holes' do
-    it 'initializes with 6 empty slots' do
+    it 'returns the holes array' do
       expect(column.holes).to eq([nil, nil, nil, nil, nil, nil])
     end
   end
