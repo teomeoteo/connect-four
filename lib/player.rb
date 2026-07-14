@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Represents a player of the Connect four game and holds player parameters.
 class Player
   attr_reader :name, :piece
 
