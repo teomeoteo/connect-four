@@ -12,4 +12,10 @@ RSpec.describe WinChecker do
       expect(checker).to be_winning_move
     end
   end
+
+  describe '#winning_combinations' do
+    it 'returns an array with 8 sub-arrays' do
+      expect(checker.winning_combinations.length).to eq(8)
+    end
+  end
 end

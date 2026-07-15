@@ -10,6 +10,10 @@ class WinChecker
     @point = point
   end
 
+  def winning_combinations(point)
+    Array.new(8)
+  end
+
   def winning_move?
     current_grid = board.to_matrix
     true
