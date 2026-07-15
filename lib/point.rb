@@ -14,6 +14,14 @@ class Point
     Point.new(row + other.row, col + other.col)
   end
 
+  def -(other)
+    Point.new(row - other.row, col - other.col)
+  end
+
+  def *(other)
+    Point.new(row * other, col * other)
+  end
+
   def ==(other)
     other.is_a?(Point) && row == other.row && col == other.col
   end

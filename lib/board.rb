@@ -6,8 +6,8 @@ require_relative 'column'
 class Board
   attr_reader :columns
 
-  def initialize(column = Column.new)
-    @columns = Array.new(7) { column }
+  def initialize
+    @columns = Array.new(7) { Column.new }
   end
 
   def select_column(number)
