@@ -18,18 +18,11 @@ class WinChecker
 
   def get_combinations(point)
     current_matrix = board.to_matrix
+
     DIRECTIONS.map do |direction|
-      # container for the line
-      line = []
-      # first 3 steps back
-      line_start = point - (direction * 3)
-      current_point = line_start.dup
-      line << safe_value(current_matrix, line_start) # store first value
-      7.times do
-        current_point += direction
-        line << safe_value(current_matrix, current_point)
+      (-3..3).map do |step|
+        safe_value(current_matrix, point + (direction * step))
       end
-      line
     end
   end
 
