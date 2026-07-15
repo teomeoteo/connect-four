@@ -18,4 +18,12 @@ RSpec.describe Board do
       expect(board.columns.length).to eq(7)
     end
   end
+
+  describe '#select_column' do
+    context 'when selecting column 1' do
+      it 'returns column 1' do
+        expect(board.select_column(1)).to eq(board.columns[1])
+      end
+    end
+  end
 end

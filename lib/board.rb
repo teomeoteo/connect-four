@@ -9,4 +9,8 @@ class Board
   def initialize(column = Column.new)
     @columns = Array.new(7) { column }
   end
+
+  def select_column(number)
+    columns[number - 1]
+  end
 end
