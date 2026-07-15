@@ -13,4 +13,10 @@ class Board
   def select_column(number)
     columns[number - 1]
   end
+
+  def to_matrix
+    columns.reduce([]) do |columns, column|
+      columns << column.holes
+    end
+  end
 end

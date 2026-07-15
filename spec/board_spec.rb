@@ -26,4 +26,16 @@ RSpec.describe Board do
       end
     end
   end
+
+  describe '#to_matrix' do
+    it 'returns an array' do
+      expect(board.to_matrix).to be_an(Array)
+    end
+
+    context 'when making a matrix from an empty board' do
+      it 'returns an array of arrays where each sub-array contains 6 nil elements' do
+        matrix = board.to_matrix
+      end
+    end
+  end
 end

@@ -9,6 +9,5 @@ class WinChecker
   end
 
   def winning_move?
-    true
   end
 end
