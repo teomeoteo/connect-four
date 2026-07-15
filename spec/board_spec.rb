@@ -28,6 +28,8 @@ RSpec.describe Board do
   end
 
   describe '#to_matrix' do
+    let(:matrix) { board.to_matrix }
+
     it 'returns an array' do
       expect(board.to_matrix).to be_an(Array)
     end
@@ -35,6 +37,14 @@ RSpec.describe Board do
     context 'when making a matrix from an empty board' do
       it 'returns an array of arrays where each sub-array contains 6 nil elements' do
         matrix = board.to_matrix
+        expect(matrix).to all(match_array(Array.new(6, nil)))
+      end
+    end
+
+    context "when making a matrix from a board where the first column is filled with 'red'" do
+      it "returns an array of arrays where the first sub-array has 6 elements which are 'red'" do
+        6.times { board.select_column(1).drop('red') }
+        expect(matrix[0]).to all(eq('red'))
       end
     end
   end

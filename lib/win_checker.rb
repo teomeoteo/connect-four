@@ -9,5 +9,11 @@ class WinChecker
   end
 
   def winning_move?
+    current_grid = board.to_matrix
+    true
   end
+
+  private
+
+  attr_reader :board
 end
