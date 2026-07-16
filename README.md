@@ -11,5 +11,6 @@ To do:
 - Make it so it supports scalable boards with scalable win conditions
 - Load/Save feature
 - Remove if/else statements wherever possible (there's one in WinChecker.safe_value)
+- RSpec harder, better, mock, stub
 
 ## Play the game by running /lib/main.rb
