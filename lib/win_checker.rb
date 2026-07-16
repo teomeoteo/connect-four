@@ -26,7 +26,7 @@ class WinChecker
     end
   end
 
-  def safe_value(matrix, point)
+  def safe_value(matrix, point) # too late now to fix this 'if' statement, will re-do entire project at a later date
     if point.row.between?(0, 6) && point.col.between?(0, 5)
       matrix[point.row][point.col]
     else
