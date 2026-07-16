@@ -3,7 +3,7 @@
 require_relative '../lib/board'
 
 RSpec.describe Board do
-  subject(:board) { Board.new(Column.new) }
+  subject(:board) { Board.new }
 
   describe '#columns' do
     it 'returns an array' do
@@ -22,7 +22,7 @@ RSpec.describe Board do
   describe '#select_column' do
     context 'when selecting column 1' do
       it 'returns column 1' do
-        expect(board.select_column(1)).to eq(board.columns[1])
+        expect(board.select_column(1)).to eq(board.columns[0])
       end
     end
   end

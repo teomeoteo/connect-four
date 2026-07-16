@@ -44,4 +44,33 @@ RSpec.describe Engine do
       expect { engine.swap_players }.to(change(engine, :current_player))
     end
   end
+
+  describe '#check_win?' do
+    it 'tells WinChecker to check if the move was winning' do
+      move = 2
+      engine.play_move(move)
+      # column_index = engine.board.columns.index(engine.board.select_column(move))
+      # piece_index = engine.board.select_column(move).holes.index { |el| el }
+      point = engine.pointify(move)
+      expect(engine.checker).to receive(:winning_move?).with(point).and_return(false)
+      engine.check_win?(move)
+    end
+
+    context 'when the last move was winning' do
+      it 'returns true' do
+        move = 2
+        3.times { engine.play_move(move) }
+        point = engine.pointify(move)
+        expect(engine.checker).to receive(:winning_move?).with(point).and_return(true)
+        engine.check_win?(move)
+      end
+    end
+  end
+
+  describe '#pointify' do
+    it 'turns the last move into a valid point for WinChecker' do
+      engine.play_move(2)
+      expect(engine.pointify(2)).to eq(Point.new(1, 5))
+    end
+  end
 end

@@ -22,4 +22,15 @@ class Engine
     players = [color_one, color_two]
     @current_player = players.find { |color| color != current_player }
   end
+
+  def check_win?(move)
+    point = pointify(move)
+    checker.winning_move?(point)
+  end
+
+  def pointify(move)
+    column_index = board.columns.index(board.select_column(move))
+    piece_index = board.select_column(move).holes.index { |el| el }
+    Point.new(column_index, piece_index)
+  end
 end
