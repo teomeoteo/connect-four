@@ -34,7 +34,7 @@ RSpec.describe Engine do
         engine.swap_players
         expect { engine.play_move(2) }.to change {
           engine.board.select_column(2).holes.compact
-        }.from([]).to(["\u{1F7E1}"])
+        }.from([]).to(["#{engine.current_player}"])
       end
     end
   end
@@ -71,6 +71,16 @@ RSpec.describe Engine do
     it 'turns the last move into a valid point for WinChecker' do
       engine.play_move(2)
       expect(engine.pointify(2)).to eq(Point.new(1, 5))
+    end
+  end
+
+  describe 'tie?' do
+    it 'returns true if the board is filled and no player won' do
+      force_tie_moves = [1, 3, 2, 4, 5, 7, 6]
+      6.times do
+        force_tie_moves.each { |move| engine.play_move(move) }
+      end
+      expect(engine).to be_tie
     end
   end
 end

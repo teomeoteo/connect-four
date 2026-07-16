@@ -2,7 +2,8 @@
 
 require_relative 'board'
 require_relative 'win_checker'
-# Responsible for managing the core logic and flow of the game
+# Represents the manager of the core logic of the game
+# Responsible for playing moves and checking for a win
 class Engine
   attr_reader :board, :checker, :color_one, :color_two, :current_player
 
@@ -10,7 +11,7 @@ class Engine
     @board = board
     @checker = checker
     @color_one = "\u{1F534}"
-    @color_two = "\u{1F7E1}"
+    @color_two = "\u{1F535}"
     @current_player = color_one
   end
 
@@ -28,9 +29,16 @@ class Engine
     checker.winning_move?(point)
   end
 
+  def tie?
+    board.to_matrix.flatten.none?(&:nil?)
+  end
+
   def pointify(move)
     column_index = board.columns.index(board.select_column(move))
-    piece_index = board.select_column(move).holes.index { |el| el }
+    piece_index = # index skips nil anyway so this returns the first non-nil
+      board.select_column(move).holes.index do |el|
+        el
+      end
     Point.new(column_index, piece_index)
   end
 end
